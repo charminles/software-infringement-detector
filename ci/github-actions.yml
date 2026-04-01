@@ -1,0 +1,46 @@
+name: Software Infringement Detection
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '0 0 * * *'  # 每天运行一次
+
+jobs:
+  detect-infringement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install poetry
+          poetry install
+      
+      - name: Run infringement detection
+        run: |
+          poetry run python -m src.cli.main scan --target . --output reports
+      
+      - name: Check for high-risk issues
+        run: |
+          # 检查报告中是否存在高危侵权
+          if grep -q "高危" reports/report.md; then
+            echo "检测到高危侵权，构建失败"
+            exit 1
+          else
+            echo "未检测到高危侵权，构建成功"
+          fi
+      
+      - name: Upload reports
+        uses: actions/upload-artifact@v3
+        with:
+          name: infringement-reports
+          path: reports/

@@ -1,0 +1,87 @@
+# 软件侵权检测工具配置文件
+
+# 扫描配置
+scanner:
+  # 要扫描的目录
+  target_dir: "."
+  # 排除的目录和文件
+  exclude_patterns:
+    - "node_modules"
+    - "__pycache__"
+    - "dist"
+    - "build"
+    - ".git"
+  # 支持的包管理器
+  package_managers:
+    - "pypi"
+    - "npm"
+    - "maven"
+    - "gradle"
+    - "go"
+    - "composer"
+    - "nuget"
+  # 扫描深度
+  scan_depth: 10
+
+# 检测配置
+detectors:
+  # 开源组件检测
+  open_source:
+    enabled: true
+    # 检查未声明的组件
+    check_undeclared: true
+    # 检查版本违规
+    check_version: true
+    # 检查许可证兼容性
+    check_license_compatibility: true
+  # 源代码抄袭检测
+  code_plagiarism:
+    enabled: true
+    # 最小相似度阈值
+    min_similarity: 0.7
+    # 最小代码块大小
+    min_block_size: 10
+  # 许可证合规检测
+  license_compliance:
+    enabled: true
+    # 检查版权声明
+    check_copyright: true
+    # 检查来源标注
+    check_attribution: true
+  # 隐性侵权风险检测
+  hidden_risks:
+    enabled: true
+    # 检查过时组件
+    check_outdated: true
+    # 检查安全漏洞
+    check_vulnerabilities: true
+
+# 报告配置
+report:
+  # 报告格式
+  formats:
+    - "html"
+    - "pdf"
+    - "json"
+    - "markdown"
+  # 报告输出目录
+  output_dir: "reports"
+  # 报告详细程度
+  verbosity: "detailed"
+
+# 数据库配置
+database:
+  # PostgreSQL连接信息
+  postgres:
+    host: "localhost"
+    port: 5432
+    database: "infringement_detector"
+    user: "admin"
+    password: "password"
+
+# CI/CD配置
+cicd:
+  # 构建阻断阈值
+  build_block_threshold: "high"
+  # 日志级别
+  log_level: "info"

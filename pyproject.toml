@@ -1,0 +1,28 @@
+[tool.poetry]
+name = "software-infringement-detector"
+version = "1.0.0"
+description = "企业级软件侵权检测工具"
+authors = ["Your Name <your.email@example.com>"]
+license = "MIT"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+sqlalchemy = "^2.0.0"
+psycopg2-binary = "^2.9.9"
+tree-sitter = "^0.20.0"
+toml = "^0.10.2"
+yaml = "^0.2.5"
+jinja2 = "^3.1.2"
+reportlab = "^4.0.0"
+click = "^8.1.7"
+gitpython = "^3.1.40"
+requests = "^2.31.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.4.0"
+black = "^23.9.0"
+flake8 = "^6.1.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

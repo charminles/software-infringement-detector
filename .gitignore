@@ -1,0 +1,32 @@
+# 排除Python字节码文件
+__pycache__/
+*.pyc
+
+# 排除虚拟环境
+venv/
+env/
+
+# 排除报告目录
+reports/
+
+# 排除数据库文件
+*.db
+
+# 排除配置文件中的敏感信息
+config/.env
+
+# 排除Docker构建产物
+docker/.env
+
+# 排除IDE文件
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 排除系统文件
+Thumbs.db
+.DS_Store
+
+# 排除测试文件
+/tests/

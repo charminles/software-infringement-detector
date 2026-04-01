@@ -1,0 +1,40 @@
+stages:
+  - detect
+  - check
+  - deploy
+
+detect_infringement:
+  stage: detect
+  image: python:3.10-slim
+  script:
+    - pip install poetry
+    - poetry install
+    - poetry run python -m src.cli.main scan --target . --output reports
+  artifacts:
+    paths:
+      - reports/
+    expire_in: 1 week
+
+check_high_risk:
+  stage: check
+  image: alpine:latest
+  script:
+    - if grep -q "高危" reports/report.md; then
+        echo "检测到高危侵权，构建失败";
+        exit 1;
+      else
+        echo "未检测到高危侵权，构建成功";
+      fi
+  dependencies:
+    - detect_infringement
+
+deploy_reports:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - echo "部署报告到指定位置"
+  dependencies:
+    - detect_infringement
+  only:
+    - main
+    - master
