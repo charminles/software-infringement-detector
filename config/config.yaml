@@ -1,0 +1,83 @@
+# Charminles 企业级开源知识产权检测工具 v2.0 配置文件
+
+scanner:
+  enabled: true
+  depth: 10
+  max_files: 10000
+  whitelist:
+    - "*.py"
+    - "*.js"
+    - "*.java"
+    - "*.go"
+    - "*.ts"
+    - "*.php"
+  blacklist:
+    - "*.pyc"
+    - "__pycache__"
+    - "node_modules"
+    - ".git"
+    - "dist"
+    - "build"
+
+detectors:
+  open_source:
+    enabled: true
+    strict_mode: true
+    allow_licenses:
+      - "MIT"
+      - "Apache-2.0"
+      - "BSD-2-Clause"
+      - "BSD-3-Clause"
+      - "MulanPSL-1.0"
+      - "MulanPSL-2.0"
+      - "OpenAtom-1.0"
+    block_licenses:
+      - "GPL-2.0"
+      - "GPL-3.0"
+      - "AGPL-3.0"
+
+  code_plagiarism:
+    enabled: true
+    min_similarity: 0.7
+    max_files: 500
+
+  license_compliance:
+    enabled: true
+    check_notice: true
+    check_copyright: true
+
+  hidden_risks:
+    enabled: true
+    check_vulnerabilities: true
+    check_deprecated: true
+
+report:
+  formats:
+    - html
+    - pdf
+    - json
+    - markdown
+    - spdx
+    - cyclonedx
+  output_dir: reports
+  verbosity: detailed
+
+ide:
+  enabled: true
+  host: 127.0.0.1
+  port: 8765
+  cache_enabled: true
+  cache_ttl: 3600
+
+ecosystem:
+  gitee_enabled: true
+  gitee_access_token: ""
+  openeuler_enabled: true
+  sync_interval: 86400
+
+database:
+  host: localhost
+  port: 5432
+  database: charminles
+  username: admin
+  password: password

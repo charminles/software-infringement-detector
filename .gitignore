@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg-info/
+dist/
+build/
+
+# 虚拟环境
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 报告
+reports/
+*.pdf
+*.html
+
+# 日志
+*.log
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 数据库
+*.db
+*.sqlite
